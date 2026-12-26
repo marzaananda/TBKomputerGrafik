@@ -7,7 +7,8 @@ const PRESETS = {
   night: { ambient: { intensity: 0.15, color: '#5b6aa8' }, dir: { intensity: 0.2, color: '#6a7cff' }, point: { intensity: 32, color: '#ffe9c8' }, bg: '#04060c' },
 }
 const clone = (o) => JSON.parse(JSON.stringify(o))
-const ENV0 = { wallColor: '#f1f5f9', floorTint: '#ffffff', shadows: true, photoUrl: '/photos/group.jpg' }
+export const DEFAULT_PHOTOS = ['/photos/anggota2.jpg', '/photos/anggota1.jpeg', '/photos/anggota3.jpeg']
+const ENV0 = { wallColor: '#f1f5f9', floorTint: '#ffffff', shadows: true, photoUrls: DEFAULT_PHOTOS }
 const toMap = (list) => Object.fromEntries(list.map((e) => [e.id, e]))
 
 // Registry objek Three.js per id (dipakai TransformControls & highlight)

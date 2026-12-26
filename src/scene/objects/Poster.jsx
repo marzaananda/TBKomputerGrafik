@@ -1,18 +1,22 @@
 import Part from './Part'
 import { useStore } from '../../store'
-import { usePhotoTexture } from './PhotoTexture'
-// Bingkai foto di dinding: material MeshStandardMaterial dengan tekstur foto anggota kelompok.
-export default function Poster() {
-  const url = useStore((s) => s.env.photoUrl)
-  const tex = usePhotoTexture(url)
+import { usePhotoTexture, useCaptionTexture } from './PhotoTexture'
+// Bingkai foto satu anggota: plane potret bermaterial MeshStandardMaterial dengan tekstur foto (slot 0..2).
+export default function Poster({ slot = 0, name = '' }) {
+  const url = useStore((s) => s.env.photoUrls[slot])
+  const tex = usePhotoTexture(url, slot, name)
+  const cap = useCaptionTexture(name)
   return (
     <group>
-      <Part size={[1.7, 1.3, 0.04]} mat="black" />
-      <mesh position={[0, 0.06, 0.022]}>
-        <planeGeometry args={[1.5, 1.0]} />
+      <Part size={[1.0, 1.35, 0.04]} mat="black" />
+      <mesh position={[0, 0.07, 0.022]}>
+        <planeGeometry args={[0.84, 1.12]} />
         <meshStandardMaterial map={tex} roughness={0.6} />
       </mesh>
-      <Part size={[1.5, 0.08, 0.01]} pos={[0, -0.52, 0.022]} mat="blue" cast={false} />
+      <mesh position={[0, -0.57, 0.023]}>
+        <planeGeometry args={[0.84, 0.1]} />
+        <meshStandardMaterial map={cap} roughness={0.6} />
+      </mesh>
     </group>
   )
 }

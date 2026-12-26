@@ -37,7 +37,13 @@ export function buildEntities() {
     mk('plant3', 'Tanaman Hias 3', 'plant', R, [5.3, 0, 5.4]),
     mk('door', 'Pintu Masuk', 'door', R, [4.6, 0, 6.96], Math.PI),
     mk('window', 'Jendela', 'window', R, [5.96, 1.8, 0], -Math.PI / 2),
-    mk('poster', 'Poster Foto Kelompok', 'poster', R, [-5.97, 1.9, -2.8], Math.PI / 2),
+    mk('door', 'Pintu Masuk', 'door', R, [4.6, 0, 6.96], Math.PI),
+    mk('window', 'Jendela', 'window', R, [5.96, 1.8, 0], -Math.PI / 2),
   )
+  // Tiga bingkai foto anggota, sejajar di dinding kiri (jarak 1,2 m)
+  const members = ['Marza', 'Arfan', 'Reyniota']
+  members.forEach((name, i) => list.push(
+    mk(`frame${i + 1}`, `Foto Anggota ${i + 1} - ${name}`, 'poster', 'Foto Anggota', [-5.97, 1.9, -3.6 + i * 1.2], Math.PI / 2, { slot: i, name }),
+  ))
   return list
 }
